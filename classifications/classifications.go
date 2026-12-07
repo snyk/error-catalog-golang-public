@@ -375,6 +375,7 @@ var Classifications = map[string]Classification{
 	"SNYK-UPLOAD-REVISION-0010": Actionable,
 	"SNYK-UPLOAD-REVISION-0011": Actionable,
 	"SNYK-UPLOAD-REVISION-0012": Actionable,
+	"SNYK-WS-9007": Actionable,
 }
 
 // Classify returns the Classification for the given error code, or Unknown

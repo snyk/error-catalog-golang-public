@@ -26,3 +26,4 @@ snyk/snyk.go
 supplychain/supplychain.go
 target/target.go
 uploadrevision/uploadrevision.go
+workspace/workspace.go

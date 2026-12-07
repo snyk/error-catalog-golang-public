@@ -381,6 +381,10 @@ type SCMCodes struct {
   ResourceNotFoundError string
 }
 
+type WorkspaceCodes struct {
+  InvalidRepositoryUriError string
+}
+
 type PoliciesCodes struct {
   InvalidPolicyApplyError string
   InvalidPolicyFileError string
@@ -785,6 +789,10 @@ var SCM = SCMCodes {
   FilesLimitExceededError: "SNYK-SCM-0005",
   SizeLimitExceededError: "SNYK-SCM-0006",
   ResourceNotFoundError: "SNYK-SCM-0010",
+}
+
+var Workspace = WorkspaceCodes {
+  InvalidRepositoryUriError: "SNYK-WS-9007",
 }
 
 var Policies = PoliciesCodes {
