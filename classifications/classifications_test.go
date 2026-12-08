@@ -364,6 +364,8 @@ func TestClassify_KnownCodes(t *testing.T) {
 		{want: classifications.Actionable, code: "SNYK-UPLOAD-REVISION-0011"},
 		{want: classifications.Actionable, code: "SNYK-UPLOAD-REVISION-0012"},
 		{want: classifications.Actionable, code: "SNYK-WS-9007"},
+		{want: classifications.Actionable, code: "SNYK-WS-9008"},
+		{want: classifications.Unsupported, code: "SNYK-WS-9009"},
 	}
 
 	if len(tests) == 0 {

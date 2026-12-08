@@ -383,6 +383,8 @@ type SCMCodes struct {
 
 type WorkspaceCodes struct {
   InvalidRepositoryUriError string
+  RepositoryUriIntegrationMismatchError string
+  RepositoryInputIntegrationMismatchError string
 }
 
 type PoliciesCodes struct {
@@ -793,6 +795,8 @@ var SCM = SCMCodes {
 
 var Workspace = WorkspaceCodes {
   InvalidRepositoryUriError: "SNYK-WS-9007",
+  RepositoryUriIntegrationMismatchError: "SNYK-WS-9008",
+  RepositoryInputIntegrationMismatchError: "SNYK-WS-9009",
 }
 
 var Policies = PoliciesCodes {

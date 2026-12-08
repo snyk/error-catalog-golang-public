@@ -44,3 +44,49 @@ func NewInvalidRepositoryUriError(detail string, options ...snyk_errors.Option) 
 
   return err
 }
+
+// NewRepositoryUriIntegrationMismatchError displays errors with the following description:
+// The repository URI does not match the integration base URL. Provide a repository URL hosted under the selected integration base URL, or select the proper integration for this repository.
+func NewRepositoryUriIntegrationMismatchError(detail string, options ...snyk_errors.Option) snyk_errors.Error {
+  err := snyk_errors.Error{
+    ID:         uuid.NewString(),
+    Type:       "https://docs.snyk.io/scan-with-snyk/error-catalog#snyk-ws-9008",
+    Title:      "Repository URI does not match integration",
+    Description: "The repository URI does not match the integration base URL. Provide a repository URL hosted under the selected integration base URL, or select the proper integration for this repository.",
+    StatusCode: 400,
+    ErrorCode:  "SNYK-WS-9008",
+    Classification: "ACTIONABLE",
+    Links: []string{},
+    Level:  "error",
+    Detail: detail,
+  }
+
+  for _, option := range options {
+    option(&err)
+  }
+
+  return err
+}
+
+// NewRepositoryInputIntegrationMismatchError displays errors with the following description:
+// The selected integration does not support this operation using a repository URL. Provide an existing target ID or select an integration that supports repository URL input.
+func NewRepositoryInputIntegrationMismatchError(detail string, options ...snyk_errors.Option) snyk_errors.Error {
+  err := snyk_errors.Error{
+    ID:         uuid.NewString(),
+    Type:       "https://docs.snyk.io/scan-with-snyk/error-catalog#snyk-ws-9009",
+    Title:      "Repository input is not supported by the selected integration",
+    Description: "The selected integration does not support this operation using a repository URL. Provide an existing target ID or select an integration that supports repository URL input.",
+    StatusCode: 400,
+    ErrorCode:  "SNYK-WS-9009",
+    Classification: "UNSUPPORTED",
+    Links: []string{},
+    Level:  "error",
+    Detail: detail,
+  }
+
+  for _, option := range options {
+    option(&err)
+  }
+
+  return err
+}
