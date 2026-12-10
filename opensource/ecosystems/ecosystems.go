@@ -1243,12 +1243,14 @@ func NewUnableToAccessPrivateDepsError(detail string, options ...snyk_errors.Opt
 // The Snyk Go integration only supports private dependencies that are used inside the same Organization as the Project you are scanning.
 // 
 // This error appears when Snyk is unable to properly access the authorization credentials for the requested private dependency. 
+// 
+// If the Project uses a non-brokered GitHub Cloud App or GitHub Server App with full source code analysis disabled, Snyk does not pass SCM credentials to the Go scan. Broker the integration through Universal Broker, or enable full source code analysis.
 func NewUnableToUseCredentialsError(detail string, options ...snyk_errors.Option) snyk_errors.Error {
   err := snyk_errors.Error{
     ID:         uuid.NewString(),
     Type:       "https://docs.snyk.io/scan-with-snyk/error-catalog#snyk-os-go-0008",
     Title:      "Unable to fetch private dependencies",
-    Description: "The Go tool encountered a permissions error while fetching one of the private dependencies. Ensure that the integration token you used to sign in to Snyk is properly configured so that Snyk can access the private dependencies.\n\nThe Snyk Go integration only supports private dependencies that are used inside the same Organization as the Project you are scanning.\n\nThis error appears when Snyk is unable to properly access the authorization credentials for the requested private dependency. ",
+    Description: "The Go tool encountered a permissions error while fetching one of the private dependencies. Ensure that the integration token you used to sign in to Snyk is properly configured so that Snyk can access the private dependencies.\n\nThe Snyk Go integration only supports private dependencies that are used inside the same Organization as the Project you are scanning.\n\nThis error appears when Snyk is unable to properly access the authorization credentials for the requested private dependency. \n\nIf the Project uses a non-brokered GitHub Cloud App or GitHub Server App with full source code analysis disabled, Snyk does not pass SCM credentials to the Go scan. Broker the integration through Universal Broker, or enable full source code analysis.",
     StatusCode: 401,
     ErrorCode:  "SNYK-OS-GO-0008",
     Classification: "ACTIONABLE",
