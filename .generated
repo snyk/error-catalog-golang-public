@@ -1,4 +1,6 @@
 aibom/aibom.go
+catalog/catalog.go
+catalog/catalog_test.go
 classifications/classifications.go
 classifications/classifications_test.go
 cli/cli.go
