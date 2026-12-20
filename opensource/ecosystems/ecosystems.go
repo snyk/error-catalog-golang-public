@@ -1012,6 +1012,44 @@ func NewProjectTargetFrameworkMismatchError(detail string, options ...snyk_error
   return err
 }
 
+// NewFloatingVersionWithPackageSourceCooldownError displays errors with the following description:
+// The `dotnet restore` command failed with NuGet error NU1020.
+// 
+// This occurs because a `PackageReference` uses a floating version, such as `1.2.*`, while a package source in `nuget.config` sets `minPublishAgeHours`. NuGet calls this setting package source cooldown. From the .NET 11 SDK, restore rejects floating versions on these sources. Earlier SDKs ignored the setting.
+// 
+// To resolve this, perform one of the following actions:
+// 
+// 1. Replace the floating version with an exact version, such as `1.2.3`. For centrally managed packages, change the `PackageVersion` in `Directory.Packages.props`.
+// 2. If your policy allows the package to skip the minimum publish age, add it to the `minPublishAgeExceptions` section of `nuget.config`.
+// 3. Remove `minPublishAgeHours`, or set it to `0`, on the package source. This removes the delay for every package from that source.
+//
+// Read more:
+// - https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1020
+// - https://learn.microsoft.com/en-us/nuget/consume-packages/minimum-package-publish-age
+func NewFloatingVersionWithPackageSourceCooldownError(detail string, options ...snyk_errors.Option) snyk_errors.Error {
+  err := snyk_errors.Error{
+    ID:         uuid.NewString(),
+    Type:       "https://docs.snyk.io/scan-with-snyk/error-catalog#snyk-os-dotnet-0018",
+    Title:      "Floating package version used with package source cooldown",
+    Description: "The `dotnet restore` command failed with NuGet error NU1020.\n\nThis occurs because a `PackageReference` uses a floating version, such as `1.2.*`, while a package source in `nuget.config` sets `minPublishAgeHours`. NuGet calls this setting package source cooldown. From the .NET 11 SDK, restore rejects floating versions on these sources. Earlier SDKs ignored the setting.\n\nTo resolve this, perform one of the following actions:\n\n1. Replace the floating version with an exact version, such as `1.2.3`. For centrally managed packages, change the `PackageVersion` in `Directory.Packages.props`.\n2. If your policy allows the package to skip the minimum publish age, add it to the `minPublishAgeExceptions` section of `nuget.config`.\n3. Remove `minPublishAgeHours`, or set it to `0`, on the package source. This removes the delay for every package from that source.",
+    StatusCode: 422,
+    ErrorCode:  "SNYK-OS-DOTNET-0018",
+    Classification: "ACTIONABLE",
+    Links: []string{
+      "https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1020",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/minimum-package-publish-age",
+    },
+    Level:  "error",
+    Detail: detail,
+  }
+
+  for _, option := range options {
+    option(&err)
+  }
+
+  return err
+}
+
 // NewPrivateModuleError displays errors with the following description:
 // Snyk could not access the private modules within your go.mod files.
 //

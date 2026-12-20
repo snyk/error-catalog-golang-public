@@ -205,6 +205,7 @@ func TestByCode_KnownCodes(t *testing.T) {
 		{code: "SNYK-OS-DOTNET-0015", want: ecosystems.NewIncompatibleTargetFrameworkError("")},
 		{code: "SNYK-OS-DOTNET-0016", want: ecosystems.NewProjectFileNotFoundError("")},
 		{code: "SNYK-OS-DOTNET-0017", want: ecosystems.NewProjectTargetFrameworkMismatchError("")},
+		{code: "SNYK-OS-DOTNET-0018", want: ecosystems.NewFloatingVersionWithPackageSourceCooldownError("")},
 		{code: "SNYK-OS-GO-0001", want: ecosystems.NewPrivateModuleError("")},
 		{code: "SNYK-OS-GO-0002", want: ecosystems.NewGoModFileMissingError("")},
 		{code: "SNYK-OS-GO-0003", want: ecosystems.NewSsoReAuthRequiredError("")},

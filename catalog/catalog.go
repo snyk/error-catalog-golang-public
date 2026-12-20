@@ -206,6 +206,7 @@ var constructors = map[string]func(detail string, options ...snyk_errors.Option)
 	"SNYK-OS-DOTNET-0015": ecosystems.NewIncompatibleTargetFrameworkError,
 	"SNYK-OS-DOTNET-0016": ecosystems.NewProjectFileNotFoundError,
 	"SNYK-OS-DOTNET-0017": ecosystems.NewProjectTargetFrameworkMismatchError,
+	"SNYK-OS-DOTNET-0018": ecosystems.NewFloatingVersionWithPackageSourceCooldownError,
 	"SNYK-OS-GO-0001": ecosystems.NewPrivateModuleError,
 	"SNYK-OS-GO-0002": ecosystems.NewGoModFileMissingError,
 	"SNYK-OS-GO-0003": ecosystems.NewSsoReAuthRequiredError,
